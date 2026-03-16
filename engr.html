@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>A Little Surprise For You</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    text-align:center;
+    background:linear-gradient(#ffe6f0,#fff);
+    height:100vh;
+    overflow:hidden;
+}
+
+/* question box */
+
+#questionBox{
+    margin-top:120px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#yesBtn{
+    background:#ff4d88;
+    color:white;
+}
+
+#noBtn{
+    background:gray;
+    color:white;
+    cursor:not-allowed;
+}
+
+/* photo */
+
+#photoSection{
+    display:none;
+    margin-top:40px;
+}
+
+#photo{
+    width:320px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* falling tulips */
+
+.tulip{
+    position:absolute;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="questionBox">
+
+<h2>Before you see this surprise...</h2>
+<p>Be honest... did you miss me today? 🌷</p>
+
+<button id="yesBtn">Yes, I missed you</button>
+<button id="noBtn">No</button>
+
+</div>
+
+<div id="photoSection">
+
+<h2>I knew it... I missed you too 💖</h2>
+
+<img id="photo" src="myprettyengr.jpg">
+
+</div>
+
+<script>
+
+/* yes button */
+
+document.getElementById("yesBtn").onclick = function(){
+
+document.getElementById("questionBox").style.display="none";
+document.getElementById("photoSection").style.display="block";
+
+/* falling tulips */
+
+setInterval(createTulip,300);
+
+}
+
+function createTulip(){
+
+let tulip = document.createElement("div");
+tulip.classList.add("tulip");
+
+tulip.innerHTML="🌷";
+
+tulip.style.left=Math.random()*100+"vw";
+tulip.style.animationDuration=(Math.random()*3+4)+"s";
+
+document.body.appendChild(tulip);
+
+setTimeout(()=>{
+tulip.remove();
+},7000)
+
+}
+
+</script>
+
+</body>
+</html>
